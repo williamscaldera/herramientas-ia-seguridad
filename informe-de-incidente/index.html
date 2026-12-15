@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informe de incidente · Williams Caldera</title>
+  <meta name="description" content="Generador de informe de incidente para imprimir o copiar. La redacción automática está apagada y no usa servicios externos.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page-informe">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">WC</span>
+        <span>
+          <strong>Williams Caldera</strong>
+          <small>Consultoría en seguridad corporativa</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Herramientas">
+        <a href="../index.html">Inicio</a>
+        <a href="../matriz-de-riesgo/">Matriz de riesgo</a>
+        <a href="../tablero-cctv/">Cámaras CCTV</a>
+        <a href="../informe-de-incidente/" aria-current="page">Informe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <header class="page-intro no-print">
+      <p class="kicker">Herramienta</p>
+      <h1>Generador de informe de incidente</h1>
+      <p class="lede">El formulario arma una vista para imprimir o guardar como PDF y un texto para copiar. En un equipo compartido, borre el borrador al terminar: queda guardado en este navegador.</p>
+    </header>
+    <noscript>
+      <p class="banner">Active JavaScript para armar la vista previa. El formulario no se envía a ningún servidor.</p>
+    </noscript>
+    <div class="layout-2">
+      <form id="form-informe" class="card no-print" autocomplete="off">
+        <h2>Datos del registro</h2>
+        <p class="hint">Los campos con <span class="req" aria-hidden="true">*</span> cierran el registro. La vista previa se actualiza aunque falten datos.</p>
+        <div id="errores-form" class="errores"></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fecha">Fecha <span class="req" aria-hidden="true">*</span></label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+          <div class="field">
+            <label for="hora">Hora <span class="req" aria-hidden="true">*</span></label>
+            <input id="hora" name="hora" type="time" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="lugar">Lugar <span class="req" aria-hidden="true">*</span></label>
+          <input id="lugar" name="lugar" type="text" required maxlength="200" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo <span class="req" aria-hidden="true">*</span></label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Seleccione</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="descripcion">Descripción <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="descripcion" name="descripcion" required maxlength="8000"></textarea>
+        </div>
+        <div class="field">
+          <label for="personas">Personas</label>
+          <textarea id="personas" name="personas" maxlength="8000" placeholder="Nombre y rol, si se conocen. Una por línea."></textarea>
+        </div>
+        <div class="field">
+          <label for="acciones">Acciones tomadas</label>
+          <textarea id="acciones" name="acciones" maxlength="8000"></textarea>
+        </div>
+        <div class="field">
+          <label for="evidencias">Evidencias</label>
+          <textarea id="evidencias" name="evidencias" maxlength="8000"></textarea>
+        </div>
+        <div class="field">
+          <label for="recomendaciones">Recomendaciones</label>
+          <textarea id="recomendaciones" name="recomendaciones" maxlength="8000"></textarea>
+        </div>
+        <div class="callout">
+          <label class="choice" for="redaccion-local">
+            <input id="redaccion-local" name="redaccion-local" type="checkbox">
+            <span>Activar redacción formal en este equipo</span>
+          </label>
+          <p class="hint">Viene apagada. Si se activa, una plantilla local reordena los campos en párrafos. No hay clave de API ni conexión a un servicio de IA.</p>
+        </div>
+        <button id="btn-limpiar" class="btn btn-danger" type="button">Borrar formulario y borrador</button>
+        <p id="aviso-guardado" class="aviso" role="status"></p>
+      </form>
+      <section class="card preview-card" aria-labelledby="vista-titulo">
+        <div class="toolbar no-print">
+          <h2 id="vista-titulo">Vista previa</h2>
+          <div class="actions">
+            <button id="btn-imprimir" class="btn btn-primary" type="button">Imprimir o guardar PDF</button>
+            <button id="btn-copiar" class="btn btn-steel" type="button">Copiar texto</button>
+          </div>
+        </div>
+        <article id="informe" class="report"></article>
+      </section>
+    </div>
+    <p id="vivo" class="sr-only" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://williamscaldera.github.io">Williams Caldera · Consultoría en seguridad corporativa</a></p>
+      <p class="hint">El borrador permanece en este navegador.</p>
+    </div>
+  </footer>
+  <script src="../js/dom.js"></script>
+  <script src="../js/almacen.js"></script>
+  <script src="../js/informe-modelo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
