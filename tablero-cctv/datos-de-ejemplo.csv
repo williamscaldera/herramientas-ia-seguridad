@@ -1,0 +1,14 @@
+# datos de ejemplo. Instalación ficticia. No corresponde a ningún sitio real.
+zona,camara,estado
+Acceso norte,CAM-EJ-01,operativa
+Acceso norte,CAM-EJ-02,operativa
+Acceso norte,CAM-EJ-03,no operativa
+Estacionamiento,CAM-EJ-04,operativa
+Estacionamiento,CAM-EJ-05,falla
+Pasillo de oficinas,CAM-EJ-06,operativa
+Pasillo de oficinas,CAM-EJ-07,operativa
+Pasillo de oficinas,CAM-EJ-08,operativa
+Bodega,CAM-EJ-09,falla
+Perímetro,CAM-EJ-10,operativa
+Perímetro,CAM-EJ-11,no operativa
+Perímetro,CAM-EJ-12,operativa

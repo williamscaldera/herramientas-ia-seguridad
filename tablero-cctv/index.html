@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero de cámaras CCTV · Williams Caldera</title>
+  <meta name="description" content="Tablero de estado de cámaras CCTV. CSV o carga manual, operatividad por zona y etiqueta según umbrales configurables.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">WC</span>
+        <span>
+          <strong>Williams Caldera</strong>
+          <small>Consultoría en seguridad corporativa</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Herramientas">
+        <a href="../index.html">Inicio</a>
+        <a href="../matriz-de-riesgo/">Matriz de riesgo</a>
+        <a href="../tablero-cctv/" aria-current="page">Cámaras CCTV</a>
+        <a href="../informe-de-incidente/">Informe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <header class="page-intro">
+      <p class="kicker">Herramienta</p>
+      <h1>Tablero de estado de cámaras CCTV</h1>
+      <p class="lede">Cargue un CSV con zona, cámara y estado (operativa, no operativa o falla), o escriba cada cámara. Los porcentajes salen de las filas cargadas. Los valores iniciales de las etiquetas, 95&nbsp;% y 80&nbsp;%, se pueden cambiar: los define quien usa el tablero.</p>
+    </header>
+    <noscript>
+      <p class="banner">Active JavaScript para leer el CSV y calcular la operatividad. El archivo no se envía a un servidor.</p>
+    </noscript>
+    <div id="banner"></div>
+    <div id="panel"></div>
+    <div class="grid-herramienta">
+      <div class="stack">
+        <section class="card" aria-labelledby="titulo-csv">
+          <h2 id="titulo-csv">Incorporar CSV</h2>
+          <p class="hint">Columnas: zona, camara (o cámara) y estado. Separador coma, punto y coma o tabulación. Las líneas que empiezan por # se ignoran. Cargar datos de ejemplo reemplaza la lista y la marca como instalación ficticia.</p>
+          <div class="field">
+            <label for="pegado">Pegar CSV</label>
+            <textarea id="pegado" spellcheck="false" placeholder="zona,camara,estado"></textarea>
+          </div>
+          <div class="field">
+            <span id="etiqueta-archivo" class="etiqueta">Subir archivo CSV</span>
+            <div class="actions">
+              <label class="btn btn-steel" for="archivo">Elegir archivo</label>
+              <span id="archivo-nombre" class="hint">Ningún archivo seleccionado</span>
+            </div>
+            <input id="archivo" class="sr-only" type="file" accept=".csv,text/csv,text/plain" aria-labelledby="etiqueta-archivo">
+          </div>
+          <fieldset>
+            <legend>Si el CSV trae filas nuevas</legend>
+            <label class="choice"><input type="radio" name="modo" value="reemplazar" checked> <span>Reemplazar la lista</span></label>
+            <label class="choice"><input type="radio" name="modo" value="anadir"> <span>Añadir a la lista</span></label>
+          </fieldset>
+          <div class="actions">
+            <button id="btn-pegar" class="btn btn-primary" type="button">Incorporar CSV pegado</button>
+            <button id="btn-ejemplo" class="btn btn-steel" type="button">Cargar datos de ejemplo</button>
+            <a class="btn btn-steel" href="datos-de-ejemplo.csv" download>Descargar datos de ejemplo</a>
+          </div>
+          <div id="import-resultado"></div>
+        </section>
+        <form id="form-camara" class="card" autocomplete="off">
+          <h2>Agregar cámara</h2>
+          <div id="errores-form" class="errores" role="alert"></div>
+          <div class="field">
+            <label for="zona">Zona</label>
+            <input id="zona" name="zona" type="text" required maxlength="200" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="camara">Cámara</label>
+            <input id="camara" name="camara" type="text" required maxlength="200" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado" required></select>
+          </div>
+          <button class="btn btn-primary" type="submit">Agregar cámara</button>
+        </form>
+        <form id="form-umbrales" class="card">
+          <h2>Etiqueta de operatividad</h2>
+          <p class="hint">ÓPTIMO si el porcentaje exacto es mayor o igual que el primer umbral. ACEPTABLE si llega al segundo y queda por debajo del primero. CRÍTICO si queda por debajo del segundo. Sin cámaras, la etiqueta es Sin datos.</p>
+          <div id="errores-umbral" class="errores" role="alert"></div>
+          <div class="field">
+            <label for="umbral-optimo">ÓPTIMO desde (%)</label>
+            <input id="umbral-optimo" type="number" min="0" max="100" step="0.1" value="95" required>
+          </div>
+          <div class="field">
+            <label for="umbral-aceptable">ACEPTABLE desde (%)</label>
+            <input id="umbral-aceptable" type="number" min="0" max="100" step="0.1" value="80" required>
+          </div>
+          <button class="btn btn-steel" type="submit">Aplicar umbrales</button>
+        </form>
+      </div>
+      <section class="card" aria-labelledby="titulo-grafico">
+        <h2 id="titulo-grafico">Operatividad por zona</h2>
+        <p class="hint">El largo de cada barra es el porcentaje de cámaras operativas de esa zona. La etiqueta usa los umbrales del tablero.</p>
+        <div id="grafico"></div>
+        <div id="zonas-tabla"></div>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="titulo-detalle">
+      <div class="toolbar">
+        <h2 id="titulo-detalle">Cámaras</h2>
+        <div class="actions">
+          <div class="field">
+            <label for="filtro-zona">Zona</label>
+            <select id="filtro-zona">
+              <option value="">Todas las zonas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtro-estado">Estado</label>
+            <select id="filtro-estado">
+              <option value="">Todos los estados</option>
+            </select>
+          </div>
+          <button id="btn-limpiar" class="btn btn-danger" type="button">Vaciar tablero</button>
+        </div>
+      </div>
+      <p id="confirmar-vaciar" hidden>
+        <span>¿Quitar todas las cámaras guardadas en este navegador?</span>
+        <span class="actions">
+          <button id="btn-vaciar-si" class="btn btn-danger" type="button">Sí, vaciar</button>
+          <button id="btn-vaciar-no" class="btn btn-steel" type="button">Cancelar</button>
+        </span>
+      </p>
+      <p id="aviso-guardado" class="aviso" role="status"></p>
+      <div id="detalle"></div>
+    </section>
+    <p id="vivo" class="sr-only" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://williamscaldera.github.io">Williams Caldera · Consultoría en seguridad corporativa</a></p>
+      <p class="hint">El CSV se lee en este navegador. El tablero queda en el almacenamiento local.</p>
+    </div>
+  </footer>
+  <script src="../js/dom.js"></script>
+  <script src="../js/almacen.js"></script>
+  <script src="../js/cctv-modelo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

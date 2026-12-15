@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matriz de riesgo · Williams Caldera</title>
+  <meta name="description" content="Calculadora de matriz de riesgo 5×5. Probabilidad e impacto del 1 al 5, nivel, prioridad, CSV y almacenamiento en el navegador.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">WC</span>
+        <span>
+          <strong>Williams Caldera</strong>
+          <small>Consultoría en seguridad corporativa</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Herramientas">
+        <a href="../index.html">Inicio</a>
+        <a href="../matriz-de-riesgo/" aria-current="page">Matriz de riesgo</a>
+        <a href="../tablero-cctv/">Cámaras CCTV</a>
+        <a href="../informe-de-incidente/">Informe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <header class="page-intro">
+      <p class="kicker">Herramienta</p>
+      <h1>Calculadora de matriz de riesgo</h1>
+      <p class="lede">La puntuación es probabilidad × impacto. Bajo va de 1 a 4, medio de 5 a 9, alto de 10 a 16 y crítico de 17 a 25. Con enteros del 1 al 5, las puntuaciones críticas posibles son 20 y 25. Esta escala es la regla de la calculadora.</p>
+    </header>
+    <noscript>
+      <p class="banner">Active JavaScript para calcular, guardar y exportar. Los datos no se envían a un servidor.</p>
+    </noscript>
+    <div id="resumen" aria-live="polite"></div>
+    <div class="grid-herramienta">
+      <form id="form-riesgo" class="card" autocomplete="off" novalidate>
+        <h2>Agregar riesgo</h2>
+        <div id="errores-form" class="errores" role="alert"></div>
+        <div class="field">
+          <label for="nombre">Nombre del riesgo <span class="req" aria-hidden="true">*</span></label>
+          <input id="nombre" name="nombre" type="text" required maxlength="160" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="probabilidad">Probabilidad <span class="req" aria-hidden="true">*</span></label>
+          <select id="probabilidad" name="probabilidad" required></select>
+        </div>
+        <div class="field">
+          <label for="impacto">Impacto <span class="req" aria-hidden="true">*</span></label>
+          <select id="impacto" name="impacto" required></select>
+        </div>
+        <div class="field">
+          <label for="notas">Notas</label>
+          <textarea id="notas" name="notas" maxlength="2000"></textarea>
+        </div>
+        <p id="vista-nivel" aria-live="polite"></p>
+        <div class="actions">
+          <button id="btn-guardar" class="btn btn-primary" type="submit">Agregar riesgo</button>
+          <button id="btn-cancelar" class="btn btn-steel" type="button" hidden>Cancelar edición</button>
+        </div>
+      </form>
+      <section class="card" aria-labelledby="titulo-mapa">
+        <h2 id="titulo-mapa">Mapa 5×5</h2>
+        <p class="hint">Cada celda muestra cuántos riesgos de la lista caen en esa probabilidad y ese impacto. Pulse una celda para filtrar.</p>
+        <div id="leyenda"></div>
+        <div id="mapa"></div>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="titulo-lista">
+      <div class="toolbar">
+        <div class="field">
+          <label for="orden">Orden</label>
+          <select id="orden">
+            <option value="prioridad">Prioridad</option>
+            <option value="puntuacion">Puntuación</option>
+            <option value="nombre">Nombre</option>
+            <option value="recientes">Más recientes</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button id="btn-exportar" class="btn btn-steel" type="button">Exportar CSV</button>
+          <button id="btn-limpiar" class="btn btn-danger" type="button">Vaciar lista</button>
+        </div>
+      </div>
+      <p id="confirmar-vaciar" hidden>
+        <span>¿Vaciar todos los riesgos guardados en este navegador?</span>
+        <span class="actions">
+          <button id="btn-vaciar-si" class="btn btn-danger" type="button">Sí, vaciar</button>
+          <button id="btn-vaciar-no" class="btn btn-steel" type="button">Cancelar</button>
+        </span>
+      </p>
+      <p id="aviso-guardado" class="aviso" role="status"></p>
+      <div id="lista"></div>
+    </section>
+    <p id="vivo" class="sr-only" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://williamscaldera.github.io">Williams Caldera · Consultoría en seguridad corporativa</a></p>
+      <p class="hint">Lista guardada en el almacenamiento local de este navegador. El CSV usa punto y coma y UTF-8.</p>
+    </div>
+  </footer>
+  <script src="../js/dom.js"></script>
+  <script src="../js/almacen.js"></script>
+  <script src="../js/riesgo-modelo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
